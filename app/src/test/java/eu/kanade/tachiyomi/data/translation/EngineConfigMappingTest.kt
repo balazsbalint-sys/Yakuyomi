@@ -26,6 +26,16 @@ class EngineConfigMappingTest {
     private val methods = listOf("auto_whole", "boxfill", "auto_tile", "")
 
     @Test
+    fun `預設翻譯目標是匈牙利語，且不會混入繁中 few-shot`() {
+        val p = prefs()
+        p.targetLangName.get() shouldBe "Hungarian"
+        val translator = EngineConfigMapping.buildEngineConfig(p, "auto_whole").translator
+        translator.toLangName shouldBe "Hungarian"
+        translator.sampleSource shouldBe ""
+        translator.sampleTarget shouldBe ""
+    }
+
+    @Test
     fun `預設值：重繪拿到的就是引擎預設（768、24、16、縱中橫開）`() {
         val p = prefs()
         EngineConfigMapping.inpainterConfig(p, "auto_whole") shouldBe InpainterConfig(method = "aot")

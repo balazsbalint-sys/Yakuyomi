@@ -26,6 +26,9 @@ import tachiyomi.domain.translation.service.TranslationPreferences
  */
 object EngineConfigMapping {
 
+    // Az engine beépített few-shot példája továbbra is japán → hagyományos kínai.
+    private const val LEGACY_FEW_SHOT_TARGET_LANG = "Traditional Chinese (Taiwan, 台灣慣用的繁體中文用語)"
+
     /**
      * 去字方法字串（[TranslationPreferences.inpaintMethod] / 即時翻的 [TranslationPreferences.liveInpaintMethod] 原始值）
      * → 引擎 method。兩門別：`boxfill`（快速去字·平塗）／其餘＝`aot`（AI 去字·NCNN AOT-GAN 整頁·預設）。
@@ -47,7 +50,7 @@ object EngineConfigMapping {
         // 全 OpenAI 相容（含 Gemini 的 compat 端點）⇒ LlmTranslator 不變，只是換 apiBase/model。
         val preset = LlmProviders.byId(prefs.provider.get())
         val chatUrl = LlmProviders.chatUrlOf(preset, prefs.apiBase.get())
-        // 語言對（預設日→繁中）。改目標語言就清掉引擎內建的日→繁中 few-shot，免得範例語言跟新目標衝突、把輸出帶偏。
+        // 語言對。只有明確選擇舊的繁中目標時保留引擎內建日→繁中 few-shot；其他目標（így a magyar alapértelmezés is）清除。
         val target = prefs.targetLangName.get()
         // LLM 取樣溫度（存字串、parse + clamp 到 0.0–1.0；預設 0.3）。
         val temperature = prefs.temperature.get().toDoubleOrNull()?.coerceIn(0.0, 1.0) ?: 0.3
@@ -62,7 +65,7 @@ object EngineConfigMapping {
             // 思考模式（預設關）：欄位形狀 per-provider，由引擎 LlmProviders.requestParams 映射。
             thinking = prefs.thinking.get(),
         )
-        if (target != TranslationPreferences.DEFAULT_TARGET_LANG) {
+        if (target != LEGACY_FEW_SHOT_TARGET_LANG) {
             translatorCfg = translatorCfg.copy(sampleSource = "", sampleTarget = "")
         }
 

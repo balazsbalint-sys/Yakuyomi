@@ -324,7 +324,8 @@ object SettingsTranslationScreen : SearchableSettings {
         }.toImmutableMap()
 
         val targetLangs = persistentMapOf(
-            TranslationPreferences.DEFAULT_TARGET_LANG to stringResource(MR.strings.pref_translation_lang_trad_chinese),
+            TranslationPreferences.DEFAULT_TARGET_LANG to "Magyar",
+            "Traditional Chinese (Taiwan, 台灣慣用的繁體中文用語)" to stringResource(MR.strings.pref_translation_lang_trad_chinese),
             "Japanese" to stringResource(MR.strings.pref_translation_lang_japanese),
             "Simplified Chinese" to stringResource(MR.strings.pref_translation_lang_simp_chinese),
             "English" to stringResource(MR.strings.pref_translation_lang_english),
@@ -334,12 +335,11 @@ object SettingsTranslationScreen : SearchableSettings {
             "German" to stringResource(MR.strings.pref_translation_lang_german),
             "Portuguese" to stringResource(MR.strings.pref_translation_lang_portuguese),
             "Russian" to stringResource(MR.strings.pref_translation_lang_russian),
-            "Hungarian" to "Magyar",
         )
         val sourceLangs = persistentMapOf(
             "" to stringResource(MR.strings.pref_translation_lang_auto_detect),
             TranslationPreferences.DEFAULT_SOURCE_LANG to stringResource(MR.strings.pref_translation_lang_japanese),
-            TranslationPreferences.DEFAULT_TARGET_LANG to stringResource(MR.strings.pref_translation_lang_trad_chinese),
+            "Traditional Chinese (Taiwan, 台灣慣用的繁體中文用語)" to stringResource(MR.strings.pref_translation_lang_trad_chinese),
             "Simplified Chinese" to stringResource(MR.strings.pref_translation_lang_simp_chinese),
             "English" to stringResource(MR.strings.pref_translation_lang_english),
             "Korean" to stringResource(MR.strings.pref_translation_lang_korean),
@@ -348,6 +348,7 @@ object SettingsTranslationScreen : SearchableSettings {
             "German" to stringResource(MR.strings.pref_translation_lang_german),
             "Portuguese" to stringResource(MR.strings.pref_translation_lang_portuguese),
             "Russian" to stringResource(MR.strings.pref_translation_lang_russian),
+            "Hungarian" to "Magyar",
         )
 
         // 常駐頂層（不受總開關隱藏）：快速上手導覽 + 啟用翻譯總開關（從「翻譯」組移到頂層）。
