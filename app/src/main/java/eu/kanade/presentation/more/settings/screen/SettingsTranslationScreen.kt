@@ -334,6 +334,7 @@ object SettingsTranslationScreen : SearchableSettings {
             "German" to stringResource(MR.strings.pref_translation_lang_german),
             "Portuguese" to stringResource(MR.strings.pref_translation_lang_portuguese),
             "Russian" to stringResource(MR.strings.pref_translation_lang_russian),
+            "Hungarian" to "Magyar",
         )
         val sourceLangs = persistentMapOf(
             "" to stringResource(MR.strings.pref_translation_lang_auto_detect),
